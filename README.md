@@ -5,6 +5,7 @@ User has different music to choose from.
 Filled with easter eggs and different activities within it, riddle aswering and also regular questions to challenge the user.
 
 Of course the USER is only a single person, predetermined ofc and only accessible to to the USER.
+So do not try getting access to this shit man.
 
 ## Run locally
 
