@@ -1,0 +1,187 @@
+.archive-stage {
+  display: grid;
+  min-height: 620px;
+  grid-template-columns: minmax(270px, .75fr) minmax(0, 1.44fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "intro wall" "continue wall";
+  column-gap: clamp(22px, 4.5vw, 67px);
+  row-gap: 22px;
+}
+.archive-intro { grid-area: intro; align-self: end; min-width: 0; }
+.archive-intro h1 { font-size: clamp(3.05rem, 4.65vw, 4.22rem); }
+.archive-continue { grid-area: continue; align-self: start; justify-self: start; }
+.archive-wall-frame {
+  position: relative;
+  grid-area: wall;
+  align-self: center;
+  min-width: 0;
+  isolation: isolate;
+}
+.archive-wall {
+  position: relative;
+  height: calc(var(--rows) * clamp(410px, 41vw, 550px));
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #ad795d;
+  border-radius: 5px 3px 7px 3px;
+  background:
+    var(--grain), var(--grain) 67px 123px,
+    radial-gradient(ellipse at 47% 35%, #f6d8ad 1%, transparent 64%),
+    radial-gradient(ellipse at 12% 88%, #a8644b5c, transparent 50%),
+    radial-gradient(ellipse at 89% 14%, #a466484b, transparent 52%),
+    linear-gradient(125deg, #d9aa85, #ddb885 68%, #bb8a65);
+  box-shadow: inset 0 0 26px #875e4044, 3px 7px 16px #7a503845;
+}
+.archive-wall::before, .archive-wall::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+.archive-wall::before {
+  background:
+    repeating-linear-gradient(94deg, #744a3210 0 1px, transparent 1px 37px),
+    radial-gradient(ellipse at 79% 80%, #b27c6344, transparent 44%);
+}
+.archive-wall::after {
+  inset: 11px;
+  border: 1px solid #efd5ae58;
+  border-radius: 3px 6px 3px 4px;
+}
+.wall-empty { padding: 20px; color: #694731; font-family: var(--hand); font-size: 1.35rem; }
+.wall-print {
+  --print-width: clamp(150px, 16.4vw, 225px);
+  position: absolute;
+  top: var(--wall-y);
+  left: var(--wall-x);
+  width: var(--print-width);
+  aspect-ratio: .88;
+  transform: translate(-50%, -50%) rotate(var(--print-tilt));
+  perspective: 950px;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+.wall-print[data-dragging="true"] { transform: translate(-50%, -50%) rotate(2deg); transition: none; }
+.photo-faces {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 450ms cubic-bezier(.25,.72,.32,1);
+}
+.wall-print[data-turned="true"] .photo-faces { transform: rotateY(180deg); }
+.photo-front, .photo-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 1px solid #c8ac88;
+  border-radius: 2px 1px 3px 2px;
+  background: var(--grain), linear-gradient(122deg, #fff5dd, #f4e3c6);
+  box-shadow: 2px 6px 11px #59351d65, 0 1px 3px #54342062;
+  color: #4e3226;
+}
+.photo-front {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  width: 100%;
+  padding: clamp(7px, 1.2vw, 13px) clamp(7px, 1.2vw, 13px) clamp(8px, 1.25vw, 12px);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.wall-print[data-dragging="true"] :is(.photo-front, .photo-back-grip) { cursor: grabbing; }
+.photo-front > * { pointer-events: none; }
+.photo-view {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1px 1px 1px 2px;
+  background: var(--grain), radial-gradient(ellipse at 45% 32%, #b57e59, #764830);
+  color: #ffdfac;
+}
+.photo-view img { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: cover; }
+.photo-caption {
+  overflow: hidden;
+  font: 720 clamp(1.1rem, 2.5vw, 1.58rem)/1 var(--hand);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.print-tape {
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: 24%;
+  width: 53%;
+  height: clamp(19px, 2.65vw, 35px);
+  rotate: var(--tape-tilt);
+  clip-path: polygon(2% 4%, 99% 0, 95% 23%, 100% 40%, 96% 62%, 100% 95%, 72% 97%, 3% 100%, 5% 76%, 0 53%, 5% 39%, 0 27%);
+  background:
+    var(--grain),
+    linear-gradient(170deg, #fffdf473 7%, #fff9e44c 17%, #f5d4996e 23%, #ffe8ab2d 65%, #fff8d1a8 92%),
+    #f6dcaa64;
+  box-shadow: inset 0 0 1px 1px #fff8d470;
+}
+.wall-print[data-dragging="true"] .print-tape { opacity: .58; }
+.photo-back {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(7px, 1.2vw, 13px);
+  overflow: hidden;
+  transform: rotateY(180deg);
+  background: var(--grain), radial-gradient(ellipse at 0 81%, #d6ab7337, transparent 57%), #f9e9cc;
+}
+.photo-back-grip {
+  display: flex;
+  min-height: 39px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  border-bottom: 1px solid #c98e6580;
+  border-radius: 2px;
+  background: transparent;
+  color: #794631;
+  font: 720 clamp(1.05rem, 2.6vw, 1.52rem)/.9 var(--hand);
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+}
+.photo-back-grip svg { flex: 0 0 auto; }
+.photo-note {
+  min-height: 0;
+  flex: 1;
+  padding: 7px 2px 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a57553 #ecd9b7;
+}
+.photo-note:focus-visible { outline: 2px solid #914830; outline-offset: -2px; }
+.photo-note h2 { margin-bottom: 4px; font: 720 clamp(1.12rem, 2.3vw, 1.57rem)/.99 var(--hand); letter-spacing: 0; }
+.photo-note p { font: 590 clamp(.92rem, 2vw, 1.24rem)/1.16 var(--hand); }
+.photo-note :is(audio, video) { display: block; width: 100%; margin-top: 8px; }
+.archive-wall-frame .keepsake--flower { z-index: 2; top: 10px; right: 12px; }
+
+@media (max-width: 970px) {
+  .archive-stage { grid-template-columns: minmax(205px, .59fr) minmax(0, 1.46fr); column-gap: 22px; }
+  .wall-print { --print-width: clamp(130px, 17vw, 173px); }
+}
+@media (max-width: 760px) {
+  .archive-stage {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "intro" "wall" "continue";
+    gap: 23px;
+  }
+  .archive-intro h1 { font-size: clamp(3.35rem, 10vw, 5.05rem); }
+  .archive-wall { height: calc(var(--rows) * clamp(410px, 105vw, 535px)); }
+  .wall-print { --print-width: clamp(125px, 39vw, 194px); top: var(--wall-mobile-y); left: var(--wall-mobile-x); }
+  .photo-note p { font-size: clamp(.94rem, 3.55vw, 1.17rem); }
+}

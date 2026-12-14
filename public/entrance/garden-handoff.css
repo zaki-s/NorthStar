@@ -1,0 +1,105 @@
+.garden-handoff {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+.garden-handoff:not([data-sweep]) { display: none; }
+.garden-handoff[data-sweep="leaving"], .garden-handoff[data-sweep="covered"] { pointer-events: auto; }
+[data-still="true"] .garden-handoff { display: none; }
+
+.handoff-wash {
+  position: absolute;
+  inset: -42vmax;
+  border-radius: 48% 70% 44% 64% / 59% 43% 64% 52%;
+  background: var(--grain),
+    radial-gradient(ellipse at 54% 50%, #f9e6d7 4%, #f1d5d0 37%, transparent 69%),
+    linear-gradient(132deg, #ca8894 12%, #edc9ca 46%, #e2acaa 76%, #ba7d88);
+  box-shadow: 0 0 52px 9px #f3d3c1a6;
+}
+.garden-handoff[data-sweep="leaving"] .handoff-wash {
+  animation: handoff-cover 940ms 100ms cubic-bezier(.46,.02,.60,1) both;
+}
+.garden-handoff[data-sweep="arriving"] .handoff-wash {
+  animation: handoff-uncover 1080ms cubic-bezier(.28,.04,.42,1) both;
+}
+
+.handoff-petals { position: absolute; inset: 0; }
+.garden-handoff[data-sweep="covered"], .garden-handoff[data-sweep="arriving"] { --handoff-age: 1040ms; }
+.garden-handoff[data-sweep="covered"] .handoff-petals { opacity: 0; }
+.garden-handoff[data-sweep="leaving"] .handoff-petals { animation: handoff-shed-away 1040ms ease-in both; }
+.handoff-petals i {
+  --size: clamp(11px, 2.3vw, 30px);
+  --color: #eaa6a5;
+  --rise: -19vh;
+  --duration: 2220ms;
+  --turn: 430deg;
+  --drift: 0%;
+  --stagger: calc(var(--petal-index) * 32ms);
+  position: absolute;
+  top: calc(16% + var(--petal-index) * 5.2% + var(--drift));
+  left: -15vw;
+  width: var(--size);
+  aspect-ratio: .73;
+  border-radius: 67% 41% 64% 29%;
+  background: var(--grain),
+    linear-gradient(126deg, #fff4dc8a 7%, transparent 46%, #80374c48 91%),
+    var(--color);
+  box-shadow: 1px 2px 4px #542c413b;
+  animation: handoff-petal-flight var(--duration) calc(var(--stagger) - var(--handoff-age, 0ms)) linear both;
+}
+.handoff-petals i:nth-child(3n) {
+  --color: #f4dfb7;
+  --rise: -35vh;
+  --duration: 2410ms;
+  --turn: 320deg;
+  --drift: -6.8%;
+  border-radius: 49% 72% 48% 64%;
+}
+.handoff-petals i:nth-child(4n + 1) {
+  --size: clamp(14px, 3.9vw, 58px);
+  --color: #cb788d;
+  --rise: -10vh;
+  --duration: 1920ms;
+  --turn: 508deg;
+  --drift: 7.5%;
+  --stagger: calc(var(--petal-index) * 32ms + 64ms);
+}
+.handoff-petals i:nth-child(5n + 2) {
+  --size: clamp(39px, 9vw, 124px);
+  --color: #e0ac9e;
+  --rise: -32vh;
+  --duration: 2310ms;
+  filter: blur(clamp(1px, .25vw, 5px));
+}
+.garden-handoff[data-sweep="arriving"] .handoff-petals {
+  animation: handoff-shed 1320ms ease-out both;
+}
+
+@keyframes handoff-cover {
+  from { transform: translate3d(-182vmax, 23vh, 0) rotate(-17deg); }
+  to { transform: translate3d(0, 0, 0) rotate(0); }
+}
+@keyframes handoff-uncover {
+  from { transform: translate3d(0, 0, 0) rotate(0); }
+  to { transform: translate3d(181vmax, -24vh, 0) rotate(15deg); }
+}
+@keyframes handoff-petal-flight {
+  0% { transform: translate3d(0, 0, 0) rotate(-37deg) rotateY(0deg); opacity: .95; }
+  35% { transform: translate3d(45vw, calc(var(--rise) * .69), 0) rotate(96deg) rotateY(63deg); }
+  64% { transform: translate3d(86vw, calc(var(--rise) * .49), 0) rotate(224deg) rotateY(16deg); opacity: .9; }
+  100% { transform: translate3d(148vw, var(--rise), 0) rotate(var(--turn)) rotateY(67deg); opacity: 0; }
+}
+@keyframes handoff-shed {
+  0%, 100% { opacity: 0; }
+  17%, 64% { opacity: 1; }
+}
+@keyframes handoff-shed-away {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 680px), (hover: none) and (pointer: coarse) and (max-width: 950px) {
+  .garden-handoff { display: none; }
+}
