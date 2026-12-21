@@ -18,6 +18,8 @@ export const questions: Array<{
   anyAnswerCorrect?: boolean;
   responses?: string[];
   playTrack?: string;
+  video?: string;
+  videoAnswer?: number;
 }> = [
   {
     question: "What’s kinda non existent, but still there? Is as the night and kinda grants the owner luck?",
@@ -49,6 +51,8 @@ export const questions: Array<{
       "Yeah thats about right.... crazy right?",
       "aye MAMI.... THATS THE SCENARIO OF THE BEST CASE!!",
     ],
+    video: "/media/full price.mp4",
+    videoAnswer: 6,
   },
   {
     question: "Whats the song that we like singing along tu together?",

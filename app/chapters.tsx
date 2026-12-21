@@ -13,6 +13,37 @@ import type { Story } from "./story";
 type ContinueProps = { onContinue: () => void };
 type MediaProps = { onMediaPlay: () => void };
 
+function AnswerVideoOverlay({ src, onClose }: { src: string; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const popup = dialog.current;
+    if (!popup) return;
+    popup.showModal();
+    return () => {
+      if (popup.open) popup.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      className="answer-video-overlay"
+      ref={dialog}
+      aria-label="A video for this answer"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <button className="answer-video-close" type="button" aria-label="Close video" onClick={onClose}>×</button>
+      <video src={src} controls autoPlay playsInline preload="metadata" aria-label="A video for this answer" />
+    </dialog>
+  );
+}
+
 function ChapterIntro({ name, title, accent, description }: {
   name: string;
   title: string;
@@ -84,6 +115,9 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
               question.responses?.[selected] ?? (correct ? question.right : question.wrong)
             )}
           </p>
+          {current && selected === question.videoAnswer && question.video && (
+            <AnswerVideoOverlay src={question.video} onClose={() => setSelected(null)} />
+          )}
         </div>
       ),
     };

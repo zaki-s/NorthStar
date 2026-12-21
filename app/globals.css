@@ -525,6 +525,47 @@ h2 {
   color: var(--soft-ink);
   font: 650 1.22rem/1.2 var(--hand);
 }
+.answer-video-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  width: fit-content;
+  max-width: 94vw;
+  max-height: none;
+  place-items: center;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.answer-video-overlay::backdrop { background: #171914d9; }
+.answer-video-overlay video {
+  display: block;
+  width: auto;
+  max-width: 94vw;
+  max-height: 86dvh;
+  border: 0;
+  border-radius: 8px;
+  background: #171614;
+  object-fit: contain;
+}
+.answer-video-close {
+  position: absolute;
+  z-index: 1;
+  top: -47px;
+  right: 0;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f7f0e2e8;
+  color: #332d24;
+  font-size: 1.55rem;
+  line-height: 1;
+}
 .small-button { margin-top: 11px; min-height: 44px; padding: 9px 15px; font-size: .9rem; }
 .activity-picker {
   display: grid;
