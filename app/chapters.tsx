@@ -34,7 +34,7 @@ export function Gateway({ questions, onComplete }: Pick<Story, "questions"> & { 
   const questionTitle = useRef<HTMLHeadingElement>(null);
   const item = questions[index];
   const complete = !item;
-  const correct = Boolean(item && selected === item.answer);
+  const correct = Boolean(item && selected !== null && (item.anyAnswerCorrect || selected === item.answer));
 
   useEffect(() => {
     if (index > 0 && !complete) questionTitle.current?.focus({ preventScroll: true });
@@ -71,7 +71,9 @@ export function Gateway({ questions, onComplete }: Pick<Story, "questions"> & { 
             })}
           </div>
           <p className="answer-feedback" aria-live="polite">
-            {current && selected !== null && (correct ? question.right : question.wrong)}
+            {current && selected !== null && (
+              question.responses?.[selected] ?? (correct ? question.right : question.wrong)
+            )}
           </p>
         </div>
       ),

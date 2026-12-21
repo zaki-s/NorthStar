@@ -60,6 +60,10 @@ export const wrongAnswerHints = [
   "uhm... your actual full name",
   "..wait hold on who tf are you",
   "...i think you might be tresspassing here human!!",
+  "..should i just tell you the answer? nah, i think you should figure it out yourself",
+  "i mean, i guess you could try again, but i dont think you'll get it right",
+  "you know what, just leave. this is a private place.",
+  "cheki, ka wewe si you know who, just fuck off",
 ];
 
 function bedSegment(x: number, count: number) {

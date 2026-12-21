@@ -1,28 +1,53 @@
 // Replace the sample questions, notes, memories, and letter with your own words.
 
 export const welcome = {
-  introduction: "I wanted to make you something. There’s a little game in here, some pages to turn, and a letter I’ve been trying to write.",
+  introduction: "I wanted to build you something, tiny activities to do, things to discover and see or even listen, pages to turn as well and a letter I’ve been trying to write... \n at the end though",
   secretNotes: [
-    "Oh, you found the note I stuck up here.",
-    "Feel free to take the long way round.",
-    "Here’s a tiny flower for your pocket.",
+    "Oh, youve found the dangling star!!! nice nice!! p.s  ukiniclick tena you can get something new",
+    "Feel free kutumia the long route!!",
+    "Here’s a tiny flower for your lovely hair.",
   ],
 };
 
-export const questions = [
+export const questions: Array<{
+  question: string;
+  choices: string[];
+  answer: number;
+  wrong: string;
+  right: string;
+  anyAnswerCorrect?: boolean;
+  responses?: string[];
+}> = [
   {
-    question: "What’s small, bright, and very good at telling you which way is north?",
-    choices: ["A very ambitious firefly", "The North Star", "A lost flashlight", "A glow-in-the-dark sock"],
-    answer: 1,
-    wrong: "Good guess. Try thinking a little higher up.",
-    right: "Found it. One little light in a very big sky.",
+    question: "What’s kinda non existent, but still there? Is as the night and kinda grants the owner luck?",
+    choices: ["A wishing star", "A wand", "Black ass", "Swali gani hizi??"],
+    answer: 2,
+    wrong: "Good guess. But what do you usually say nikiwa lucky????  ring a bell?",
+    right: "Found it. One lucky ass",
   },
   {
-    question: "Which of these belongs in a good scrapbook?",
-    choices: ["Only perfect photographs", "A table of contents", "The tiny things worth keeping", "An itemized receipt"],
-    answer: 2,
-    wrong: "Tempting. Think of something that would make you smile later.",
-    right: "Exactly. The tiny things are often the whole story.",
+    question: "What did we we call that one old picture of yours",
+    choices: ["Such a cute photo", "Gremlin", "Regular kids photo", "Young Kikuyu boy"],
+    answer: 3,
+    wrong: "Clearly youre just JOKING!! I mean, you know what it is, right?",
+    right: "Exactly. Such a good fond memory and joke, i have that phot safely tucked away!!",
+  },
+  {
+    question: "What’s something that we have in common, okay among the things we have in common.",
+    choices: ["Creativity", "FUNNY!", "Wholesome", "Love for music", "Big backs", "love for movies", "tbh all of them"],
+    answer: 6,
+    anyAnswerCorrect: true,
+    wrong: "Yeah thats about right.... crazy right?",
+    right: "aye MAMI.... THATS THE SCENARIO OF THE BEST CASE!!",
+    responses: [
+      "Yeah thats about right.... crazy right?",
+      "Yeah thats about right.... crazy right?",
+      "Yeah thats about right.... crazy right?",
+      "Yeah thats about right.... crazy right?",
+      "Yeah thats about right.... crazy right?",
+      "Yeah thats about right.... crazy right?",
+      "aye MAMI.... THATS THE SCENARIO OF THE BEST CASE!!",
+    ],
   },
   {
     question: "What’s the best pace for a little adventure?",
