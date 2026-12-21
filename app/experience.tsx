@@ -114,11 +114,15 @@ export default function Experience({ story, fromGarden }: { story: Story; fromGa
   const [ready, setReady] = useState(false);
   const [hasNavigated, setHasNavigated] = useState(fromGarden);
   const audio = useRef<HTMLAudioElement>(null);
+  const trackPlayer = useRef<((src: string) => void) | null>(null);
   const experience = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const highestUnlocked = useRef(0);
   const visibleChapter = useRef(0);
   const chapterChange = useRef<ChapterChange | null>(null);
+  const registerTrackPlayer = useCallback((player: ((src: string) => void) | null) => {
+    trackPlayer.current = player;
+  }, []);
 
   const showChapter = useCallback((index: number) => {
     const previous = chapterChange.current;
@@ -264,7 +268,8 @@ export default function Experience({ story, fromGarden }: { story: Story; fromGa
 
   const content = [
     <Welcome key="welcome" welcome={story.welcome} bracelet={bracelet} onStart={() => goTo(1, 0)} />,
-    <Gateway key="gateway" questions={story.questions} onComplete={() => goTo(2, 1)} />,
+    <Gateway key="gateway" questions={story.questions} onComplete={() => goTo(2, 1)}
+      onPlayTrack={(src) => trackPlayer.current?.(src)} />,
     <Playground key="playground" thisOrThat={story.thisOrThat} mysteryNotes={story.mysteryNotes} bracelet={bracelet} onBraceletChange={changeBracelet} onContinue={() => goTo(3, 2)} />,
     <Appreciation key="appreciation" appreciation={story.appreciation} teddyNotes={story.teddyNotes} onContinue={() => goTo(4, 3)} />,
     <Archive key="memories" memories={story.memories} onContinue={() => goTo(5, 4)} onMediaPlay={() => audio.current?.pause()} />,
@@ -281,7 +286,7 @@ export default function Experience({ story, fromGarden }: { story: Story; fromGa
       <header className="site-header">
         <div className="header-inner">
           <div className="site-controls">
-            <Mixtape mixtapeTracks={story.mixtapeTracks} audio={audio} />
+            <Mixtape mixtapeTracks={story.mixtapeTracks} audio={audio} registerTrackPlayer={registerTrackPlayer} />
             <button
               className="motion-control"
               aria-label="Reduce motion"

@@ -17,6 +17,7 @@ export const questions: Array<{
   right: string;
   anyAnswerCorrect?: boolean;
   responses?: string[];
+  playTrack?: string;
 }> = [
   {
     question: "What’s kinda non existent, but still there? Is as the night and kinda grants the owner luck?",
@@ -50,11 +51,12 @@ export const questions: Array<{
     ],
   },
   {
-    question: "What’s the best pace for a little adventure?",
-    choices: ["Your own", "Full sprint", "Whatever the clock says", "Outside the speed limit"],
-    answer: 0,
-    wrong: "The clock can sit this one out.",
-    right: "Your own pace it is. The door’s open.",
+    question: "Whats the song that we like singing along tu together?",
+    choices: ["Hold yuh by Gyptian", "Tena by Harmonize", "OTD by Njerae", "Unajua by Gilad"],
+    answer: 3,
+    wrong: "Uhm not quite right, but you know what it is, right?",
+    right: "Yeah you really have a gooooooood singing voice its crazy!!!",
+    playTrack: "/media/GILAD ft Wendy Kimani - UNAJUA LYRICS.mp3",
   },
 ];
 

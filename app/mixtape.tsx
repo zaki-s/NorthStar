@@ -43,8 +43,9 @@ function Cassette({ title, playing }: { title: string; playing: boolean }) {
   );
 }
 
-export function Mixtape({ mixtapeTracks, audio }: Pick<Story, "mixtapeTracks"> & {
+export function Mixtape({ mixtapeTracks, audio, registerTrackPlayer }: Pick<Story, "mixtapeTracks"> & {
   audio: RefObject<HTMLAudioElement | null>;
+  registerTrackPlayer: (player: ((src: string) => void) | null) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(0);
@@ -120,6 +121,14 @@ export function Mixtape({ mixtapeTracks, audio }: Pick<Story, "mixtapeTracks"> &
       if (request === playRequest.current && !aborted) setError(true);
     }
   }
+
+  useEffect(() => {
+    registerTrackPlayer((src) => {
+      const index = mixtapeTracks.findIndex((item) => item.src === src);
+      if (index >= 0) void play(index);
+    });
+    return () => registerTrackPlayer(null);
+  }, [mixtapeTracks, registerTrackPlayer]);
 
   function selectTrack(index: number) {
     if (index !== currentTrack.current || audio.current?.ended) shuffleOrder.current = null;

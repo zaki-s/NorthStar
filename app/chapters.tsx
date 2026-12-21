@@ -28,7 +28,10 @@ function ChapterIntro({ name, title, accent, description }: {
   );
 }
 
-export function Gateway({ questions, onComplete }: Pick<Story, "questions"> & { onComplete: () => void }) {
+export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "questions"> & {
+  onComplete: () => void;
+  onPlayTrack: (src: string) => void;
+}) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const questionTitle = useRef<HTMLHeadingElement>(null);
@@ -62,7 +65,13 @@ export function Gateway({ questions, onComplete }: Pick<Story, "questions"> & { 
               return (
                 <button type="button" key={choice} className="answer" aria-disabled={current && correct}
                   data-result={chosen ? (correct ? "correct" : "wrong") : undefined}
-                  onClick={() => { if (current && !correct) setSelected(position); }}>
+                  onClick={() => {
+                    if (!current || correct) return;
+                    setSelected(position);
+                    if ((question.anyAnswerCorrect || position === question.answer) && question.playTrack) {
+                      onPlayTrack(question.playTrack);
+                    }
+                  }}>
                   <span className="answer-letter" aria-hidden="true">{String.fromCharCode(65 + position)}</span>
                   {choice}
                   {chosen && correct && <Check className="answer-check" size={18} aria-hidden="true" />}
