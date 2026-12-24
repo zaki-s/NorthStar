@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  BookHeart, Check, CircleHelp, Flower2, Gift,
-  Heart, Leaf, MailOpen, Moon, RotateCcw, Sparkle, Sun,
+  Check, CircleHelp, Flower2, Gift,
+  Heart, Leaf, Moon, RotateCcw, Sparkle, Sun,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BraceletMaker, CrochetPocket, PaperclipNote } from "./keepsakes";
@@ -52,7 +52,7 @@ function ChapterIntro({ name, title, accent, description }: {
 }) {
   return (
     <div className="chapter-intro">
-      <p className="eyebrow"><Sparkle size={16} aria-hidden="true" /> {name}</p>
+      <p className="eyebrow">{name}</p>
       <h1 id="chapter-title">{title}<br /><em>{accent}</em></h1>
       <p className="lead">{description}</p>
     </div>
@@ -65,6 +65,7 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
 }) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
   const questionTitle = useRef<HTMLHeadingElement>(null);
   const item = questions[index];
   const complete = !item;
@@ -99,6 +100,7 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
                   onClick={() => {
                     if (!current || correct) return;
                     setSelected(position);
+                    setVideoOpen(position === question.videoAnswer);
                     if ((question.anyAnswerCorrect || position === question.answer) && question.playTrack) {
                       onPlayTrack(question.playTrack);
                     }
@@ -115,8 +117,13 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
               question.responses?.[selected] ?? (correct ? question.right : question.wrong)
             )}
           </p>
-          {current && selected === question.videoAnswer && question.video && (
-            <AnswerVideoOverlay src={question.video} onClose={() => setSelected(null)} />
+          {current && selected === question.videoAnswer && question.video && !videoOpen && (
+            <button className="druski-replay" type="button" onClick={() => setVideoOpen(true)}>
+              You want to watch Druski again???
+            </button>
+          )}
+          {current && selected === question.videoAnswer && question.video && videoOpen && (
+            <AnswerVideoOverlay src={question.video} onClose={() => setVideoOpen(false)} />
           )}
         </div>
       ),
@@ -127,8 +134,8 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
     <section className="stage paper-chapter" aria-labelledby="chapter-title">
       {complete ? <h1 id="chapter-title" className="sr-only">The gateway</h1> : (
         <div className="paper-chapter-copy">
-          <ChapterIntro name="The gateway" title="First, a little" accent="riddle."
-            description="Answer each riddle, then slide its sheet onto the clipboard." />
+          <ChapterIntro name="The gateway" title="First, a few" accent="questions."
+            description="Answer each question, then slide its sheet onto the clipboard. Easy peasy... Japanesey!!!" />
         </div>
       )}
       <div className="paper-chapter-content">
@@ -144,10 +151,11 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
           canFile={correct}
           fileLabel={index === questions.length - 1 ? "File the last sheet" : "Next question"}
           continueLabel="Unlock the playground"
-          onFile={() => { setIndex((previous) => previous + 1); setSelected(null); }}
+          onFile={() => { setIndex((previous) => previous + 1); setSelected(null); setVideoOpen(false); }}
           onReplay={() => {
             setIndex(0);
             setSelected(null);
+            setVideoOpen(false);
             requestAnimationFrame(() => questionTitle.current?.focus({ preventScroll: true }));
           }}
           onContinue={onComplete}
@@ -323,7 +331,7 @@ export function Playground({ thisOrThat, mysteryNotes, bracelet, onBraceletChang
     <section className="stage split-stage" aria-labelledby="chapter-title">
       <div>
         <ChapterIntro name="The playground" title="Room to" accent="play." description="Flip a tile, pick a side, or open a drawer. Stay as long as you like." />
-        <button className="primary-button chapter-continue" onClick={onContinue}><Heart size={18} aria-hidden="true" /> Visit the appreciation room</button>
+        <button className="primary-button chapter-continue" onClick={onContinue}>Visit the appreciation room</button>
       </div>
       <div className="activity-paper">
         <div className="activity-picker" role="group" aria-label="Choose an activity">
@@ -381,7 +389,7 @@ export function Appreciation({ appreciation, teddyNotes, onContinue }: ContinueP
           <ChapterIntro name="The appreciation room" title="Things I" accent="appreciate."
             description="A few notes about you. Leave each one on the clipboard when you’re done." />
           <button className="primary-button chapter-continue" onClick={onContinue}>
-            <BookHeart size={18} aria-hidden="true" /> Open the memory archive
+            Open the memory archive
           </button>
         </div>
       )}
@@ -421,7 +429,7 @@ export function Archive({ memories, onContinue, onMediaPlay }: ContinueProps & M
         <ChapterIntro name="The memory archive" title="Small things" accent="worth keeping." description="Turn a print over to read the story behind it. Drag the photos around or stack them in a pile." />
       </div>
       <MemoryWall memories={memories} onMediaPlay={onMediaPlay} />
-      <button className="primary-button archive-continue" onClick={onContinue}><Moon size={18} aria-hidden="true" /> Take a quiet moment</button>
+      <button className="primary-button archive-continue" onClick={onContinue}>Take a quiet moment</button>
     </section>
   );
 }
@@ -442,7 +450,7 @@ export function Interlude({ onContinue }: ContinueProps) {
       {lit && <p className="constellation-note" role="status">You can stay here a little longer.</p>}
       <h1 id="chapter-title">A quiet <em>moment.</em></h1>
       <p className="lead">Take a breath. There’s a little more I wanted to say, and it’s here whenever you’re ready.</p>
-      <button className="primary-button" onClick={onContinue}><MailOpen size={19} aria-hidden="true" /> Open the letter</button>
+      <button className="primary-button" onClick={onContinue}>Open the letter</button>
     </section>
   );
 }

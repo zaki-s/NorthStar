@@ -64,7 +64,7 @@ function Welcome({ welcome, bracelet, onStart }: Pick<Story, "welcome"> & { brac
         <h1 id="chapter-title">A little world<br /><em>for you.</em></h1>
         <p className="lead">{welcome.introduction}</p>
         <button className="primary-button welcome-button" onClick={onStart}>
-          <Compass size={20} aria-hidden="true" /> Start exploring
+          Start exploring
         </button>
         <p className="welcome-aside"><Heart size={14} aria-hidden="true" /> Take it at your own pace.</p>
       </div>

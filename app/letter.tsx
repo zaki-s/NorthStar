@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Heart, Sparkle } from "lucide-react";
+import { Compass, Heart } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { WaxSeal } from "./keepsakes";
 import { LetterEnvelope, type LetterPhase } from "./letter-envelope";
@@ -96,7 +96,7 @@ export default function Letter({ letter, narration, bracelet, sealBroken, onSeal
   return (
     <section className="letter-stage" aria-labelledby="chapter-title">
       <div className="letter-heading">
-        <p className="eyebrow"><Sparkle size={15} aria-hidden="true" /> A letter for you</p>
+        <p className="eyebrow">A letter for you</p>
         <h1 id="chapter-title">North <em>Star.</em></h1>
       </div>
 

@@ -65,9 +65,10 @@ export const questions: Array<{
 ];
 
 export const thisOrThat = [
-  { question: "The ideal detour?", choices: ["A bookshop", "A garden"], replies: ["One shelf at a time sounds lovely.", "Somewhere green always feels like a good idea."] },
+  { question: "Uhm better activity", choices: ["Bowling", "Picnic"], replies: ["Fond memories yeah? Sip n' throw right", "A picnic does sound nice and serene. Beautiful!!"] },
   { question: "Where are we going?", choices: ["On the scenic route", "Wherever the music takes us"], replies: ["Windows down, then.", "You get the first song."] },
-  { question: "One small thing to keep?", choices: ["A pressed flower", "A handwritten note"], replies: ["Tuck it between the pages.", "There’s always room for another note."] },
+  { question: "Movie Genre", choices: ["Comedy", "Horror"], replies: ["Kinda obvious youd pick this!!!", "Are you even terry?? You picking thi!!!"] },
+  { question: "Where are we going?", choices: ["On the scenic route", "Wherever the music takes us"], replies: ["Windows down, then.", "You get the first song."] },
 ];
 
 export const mysteryNotes = [
