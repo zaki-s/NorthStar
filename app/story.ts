@@ -243,7 +243,7 @@ export const letter = {
   greeting: "Hi Terry,",
   parts: [
     [
-      "I really ~~dont~~ do not have much to say on here to be honest. Only that you are my ~~nor~~ North Star, I know... what does that mean? North Star?",
+      "I really ~~dont~~ do not have much to say on here to be honest. Only that you are my ~~nor~~ North Star, I know... what does that mean Zaki?? North Star?",
       "You really ground me on ~~alot~~ a lot of fronts, you regulate me in more ways as well. I spiralled in a way, and I know it's bad, I do not know how I got here. But I do know one thing for sure, if you were here it would not have gotten this far.",
       "That’s why I say you're my North Star.",
       "I know I do not deserve an audience from you at all, I do not know what’s wrong with me. And i’d understand if you didn't even get to this part of this whole app, but I guess you reading this part means you made it here.",

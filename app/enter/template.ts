@@ -147,7 +147,7 @@ export function entranceFeedback(message: string, retryAfter?: number) {
 }
 
 export function entrancePage(message: string, retryAfter?: number, skipIntro = false) {
-  const question = process.env.NORTH_STAR_ENTRY_QUESTION?.trim() || "What’s our private passphrase?";
+  const question = "What’s your name?";
   const length = Array.from(question).length;
   const words = question.split(/\s+/);
   const letters = Array.from(words.join("")).length;
@@ -187,8 +187,15 @@ export function entrancePage(message: string, retryAfter?: number, skipIntro = f
         </h1>
         <form method="post" action="/enter">
           <label for="answer">Your answer</label>
-          <input type="password" id="answer" name="answer" required maxlength="${answerLimit}"
-            autocomplete="current-password" autocapitalize="none" spellcheck="false"${message ? ' aria-describedby="answer-message"' : ""}>
+          <div class="answer-entry">
+            <input type="password" id="answer" name="answer" required maxlength="${answerLimit}"
+              autocomplete="current-password" autocapitalize="none" spellcheck="false"${message ? ' aria-describedby="answer-message"' : ""}>
+            <button class="answer-reveal" id="answer-reveal" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 5.7A10.7 10.7 0 0 1 12 5.5c6.3 0 9.8 6.5 9.8 6.5a16 16 0 0 1-3.1 3.8M6.2 6.3A17.5 17.5 0 0 0 2.2 12S5.7 18.5 12 18.5a10 10 0 0 0 3-.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+          <p class="password-peek-note" id="password-peek-note" role="status" hidden>You dont trust writing in your name?? fr??</p>
           <p id="answer-message" class="answer-message" role="alert" data-hints="${escapeHtml(JSON.stringify(wrongAnswerHints))}"${message ? "" : " hidden"}>${escapeHtml(entranceFeedback(message, retryAfter))}</p>
           <button type="submit">Open the door</button>
         </form>

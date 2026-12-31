@@ -113,6 +113,8 @@
     const petal = document.querySelector(".petal-pin");
     const form = document.querySelector(".question form");
     const answer = document.getElementById("answer");
+    const showPasswordButton = document.getElementById("answer-reveal");
+    const peekNote = document.getElementById("password-peek-note");
     const feedback = document.getElementById("answer-message");
     const submit = form?.querySelector('button[type="submit"]');
     const handoff = document.querySelector(".garden-handoff");
@@ -128,7 +130,23 @@
     let leaving = false;
     let windTimer;
     let windEnd;
+    let peekTimer;
     const arriving = root.dataset.phase === "arrival";
+
+    showPasswordButton?.addEventListener("click", () => {
+      if (!answer) return;
+      const showing = answer.type === "password";
+      answer.type = showing ? "text" : "password";
+      showPasswordButton.setAttribute("aria-pressed", String(showing));
+      showPasswordButton.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+      showPasswordButton.dataset.showing = String(showing);
+      if (peekNote) {
+        window.clearTimeout(peekTimer);
+        peekNote.hidden = !showing;
+        if (showing) peekTimer = window.setTimeout(() => { peekNote.hidden = true; }, 3200);
+      }
+    });
+
     const revealTimer = arriving ? window.setTimeout(() => reveal(false), 2850) : undefined;
     if (question && ink) {
       let lastWidth = 0;

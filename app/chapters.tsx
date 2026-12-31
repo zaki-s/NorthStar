@@ -386,15 +386,13 @@ export function Appreciation({ appreciation, teddyNotes, onContinue }: ContinueP
 
   return (
     <section className="stage paper-chapter appreciation-stage" aria-labelledby="chapter-title">
-      {complete ? <h1 id="chapter-title" className="sr-only">The appreciation room</h1> : (
-        <div className="paper-chapter-copy">
-          <ChapterIntro name="The appreciation room" title="Things I" accent="appreciate."
-            description="A few notes about you. Leave each one on the clipboard when you’re done." />
-          <button className="primary-button chapter-continue" onClick={onContinue}>
-            Open the memory archive
-          </button>
-        </div>
-      )}
+      <div className="paper-chapter-copy">
+        <ChapterIntro name="The appreciation room" title="Things I" accent="appreciate."
+          description="A few notes about you. Leave each one on the clipboard when you’re done." />
+        <button className="primary-button chapter-continue" onClick={onContinue}>
+          Open the memory archive
+        </button>
+      </div>
       <div className="paper-chapter-content note-stack">
         <PaperStack
           variant="notes"
@@ -404,6 +402,7 @@ export function Appreciation({ appreciation, teddyNotes, onContinue }: ContinueP
           canFile={!complete}
           fileLabel={next === undefined ? "File the last note" : queued === null ? "Next note" : `Move on to ${appreciation[next].title}`}
           continueLabel="Open the memory archive"
+          continueInMenu={false}
           onFile={fileNote}
           onReplay={() => { setFiled([]); setSelected(0); setQueued(null); }}
           onContinue={onContinue}
@@ -418,7 +417,7 @@ export function Appreciation({ appreciation, teddyNotes, onContinue }: ContinueP
             </div>
           )}
         />
-        <div hidden={complete}><CrochetPocket notes={teddyNotes} /></div>
+        <CrochetPocket notes={teddyNotes} />
       </div>
     </section>
   );

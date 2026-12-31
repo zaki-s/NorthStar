@@ -114,13 +114,13 @@ export default function Experience({ story, fromGarden }: { story: Story; fromGa
   const [ready, setReady] = useState(false);
   const [hasNavigated, setHasNavigated] = useState(fromGarden);
   const audio = useRef<HTMLAudioElement>(null);
-  const trackPlayer = useRef<((src: string) => void) | null>(null);
+  const trackPlayer = useRef<((src: string, loopOne?: boolean) => void) | null>(null);
   const experience = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const highestUnlocked = useRef(0);
   const visibleChapter = useRef(0);
   const chapterChange = useRef<ChapterChange | null>(null);
-  const registerTrackPlayer = useCallback((player: ((src: string) => void) | null) => {
+  const registerTrackPlayer = useCallback((player: ((src: string, loopOne?: boolean) => void) | null) => {
     trackPlayer.current = player;
   }, []);
 
@@ -275,7 +275,11 @@ export default function Experience({ story, fromGarden }: { story: Story; fromGa
     <Archive key="memories" memories={story.memories} onContinue={() => goTo(5, 4)} onMediaPlay={() => audio.current?.pause()} />,
     <Interlude key="interlude" onContinue={() => goTo(6, 5)} />,
     <Letter key="north-star" letter={story.letter} narration={story.narration} bracelet={bracelet}
-      sealBroken={sealBroken} onSealBreak={() => setSealBroken(true)} onReturn={() => goTo(0)} onMediaPlay={() => audio.current?.pause()} />,
+      sealBroken={sealBroken} onSealBreak={() => {
+        setSealBroken(true);
+        const happyTrack = story.mixtapeTracks.find(({ title }) => title.toLowerCase() === "happy");
+        if (happyTrack) trackPlayer.current?.(happyTrack.src, true);
+      }} onReturn={() => goTo(0)} onMediaPlay={() => audio.current?.pause()} />,
   ];
 
   return (

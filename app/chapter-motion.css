@@ -51,7 +51,7 @@
 .beadbox-grains i { animation: bead-stir 6.4s ease-in-out infinite; }
 .beadbox-grains i:nth-child(2) { animation-delay: -2s; }
 .beadbox-grains i:nth-child(3) { animation-delay: -2.28s; }
-.yarn-ball { animation: yarn-rock 7.2s ease-in-out infinite; }
+.yarn-ball { animation: yarn-rock 5.4s ease-in-out infinite; }
 .note-paper > svg { animation: margin-spark 5.7s -1.3s ease-in-out infinite; }
 
 .photo-view { position: relative; }
@@ -106,8 +106,10 @@
   84% { translate: 1px -3px; }
 }
 @keyframes yarn-rock {
-  0%, 69%, 100% { translate: 0 0; rotate: 0deg; }
-  84% { translate: 3px 0; rotate: 8deg; }
+  0%, 100% { translate: 0 0; rotate: -4deg; }
+  24% { translate: 4px -4px; rotate: 10deg; }
+  51% { translate: -2px -2px; rotate: -9deg; }
+  77% { translate: 3px 2px; rotate: 7deg; }
 }
 @keyframes photograph-sun {
   0%, 21% { transform: translateX(-78%); opacity: 0; }

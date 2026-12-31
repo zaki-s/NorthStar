@@ -140,7 +140,7 @@ export function CrochetPocket({ notes }: { notes: Story["teddyNotes"] }) {
       variant="yarn"
       label={finished ? "Look at your teddy bear" : "Pick up the yarn"}
       object={finished
-        ? <Image className="yarn-doll-token" src={yarnDollPoster} width={48} height={48} alt="" unoptimized />
+        ? <span className="yarn-keepsake-object"><span className="yarn-ball" aria-hidden="true"><i/><i/><i/></span><Image className="yarn-doll-token" src={yarnDollPoster} width={48} height={48} alt="" unoptimized /></span>
         : <span className="yarn-ball" aria-hidden="true"><i/><i/><i/></span>
       }
     >

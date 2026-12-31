@@ -189,6 +189,19 @@
   object-fit: contain;
   animation: reveal-yarn-doll 550ms 170ms both;
 }
+.yarn-keepsake-object { position: relative; display: grid; width: 58px; height: 56px; place-items: center; }
+.yarn-keepsake-object .yarn-ball { width: 44px; }
+.yarn-keepsake-object .yarn-doll-token {
+  position: absolute;
+  right: -2px;
+  bottom: -3px;
+  width: 29px;
+  height: 29px;
+  padding: 2px;
+  border: 1px solid #c6a786;
+  border-radius: 50%;
+  background: #f8f0dd;
+}
 .keepsake--yarn .keepsake-content:has(.yarn-doll-reward) {
   border-color: transparent;
   background: none;
