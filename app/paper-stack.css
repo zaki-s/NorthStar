@@ -10,6 +10,8 @@
 .paper-chapter-copy { grid-column: 1; transition: opacity 385ms ease; }
 .paper-chapter:has(.paper-workspace[data-last="true"][data-phase="filing"]) .paper-chapter-copy { opacity: 0; }
 .paper-chapter-copy h1 { font-size: clamp(3.05rem, 5.3vw, 5.25rem); }
+.gateway-continue-slot { min-height: 77px; padding-top: 25px; }
+.gateway-continue-slot .chapter-continue { margin-top: 0; }
 .paper-chapter-content { grid-column: 2; min-width: 0; }
 .paper-workspace {
   display: grid;

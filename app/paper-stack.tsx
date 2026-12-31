@@ -31,7 +31,7 @@ function pullDistance(pull: Pull, x: number, y: number) {
   return Math.max(0, (x - pull.x) * pull.directionX + (y - pull.y) * pull.directionY);
 }
 
-export function PaperStack({ variant, front, underneath, filed, indexTabs, canFile, fileLabel, continueLabel, onFile, onReplay, onContinue }: {
+export function PaperStack({ variant, front, underneath, filed, indexTabs, canFile, fileLabel, continueLabel, continueInMenu = true, onFile, onReplay, onContinue }: {
   variant: keyof typeof shades;
   front?: Sheet;
   underneath?: Sheet;
@@ -40,6 +40,7 @@ export function PaperStack({ variant, front, underneath, filed, indexTabs, canFi
   canFile: boolean;
   fileLabel: string;
   continueLabel: string;
+  continueInMenu?: boolean;
   onFile: () => void;
   onReplay: () => void;
   onContinue: () => void;
@@ -258,7 +259,7 @@ export function PaperStack({ variant, front, underneath, filed, indexTabs, canFi
         {empty && clipOpen && (
           <div className="clipboard-options" id={menuId}>
             <button className="text-button" type="button" onClick={replay}>Read the sheets again</button>
-            <button className="primary-button small-button" type="button" onClick={onContinue}>{continueLabel}</button>
+            {continueInMenu && <button className="primary-button small-button" type="button" onClick={onContinue}>{continueLabel}</button>}
           </div>
         )}
       </div>

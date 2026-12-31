@@ -72,9 +72,9 @@ export const thisOrThat = [
 ];
 
 export const mysteryNotes = [
-  "A voucher for one excellent, completely unnecessary detour.",
-  "A reminder to save the blurry picture, too.",
-  "Permission to spend an unreasonable amount of time choosing a good song.",
+  "I made you click this!!!",
+  "A reminder to save the blurry picture, too. Sometimes its not the clearest pictures that are the most memorable.",
+  "A voucher for one excellent brilliant individual, redeemable for a KFC meal of your choice!! Use code TERRYROCKS77 on me.",
 ];
 
 export const appreciation = [

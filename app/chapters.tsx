@@ -132,12 +132,13 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
 
   return (
     <section className="stage paper-chapter" aria-labelledby="chapter-title">
-      {complete ? <h1 id="chapter-title" className="sr-only">The gateway</h1> : (
-        <div className="paper-chapter-copy">
-          <ChapterIntro name="The gateway" title="First, a few" accent="questions."
-            description="Answer each question, then slide its sheet onto the clipboard. Easy peasy... Japanesey!!!" />
+      <div className="paper-chapter-copy">
+        <ChapterIntro name="The gateway" title="First, a few" accent="questions."
+          description="Answer each question, then slide its sheet onto the clipboard. Easy peasy... Japanesey!!!" />
+        <div className="gateway-continue-slot">
+          {complete && <button className="primary-button chapter-continue" onClick={onComplete}>Unlock the playground</button>}
         </div>
-      )}
+      </div>
       <div className="paper-chapter-content">
         <PaperStack
           variant="questions"
@@ -151,6 +152,7 @@ export function Gateway({ questions, onComplete, onPlayTrack }: Pick<Story, "que
           canFile={correct}
           fileLabel={index === questions.length - 1 ? "File the last sheet" : "Next question"}
           continueLabel="Unlock the playground"
+          continueInMenu={false}
           onFile={() => { setIndex((previous) => previous + 1); setSelected(null); setVideoOpen(false); }}
           onReplay={() => {
             setIndex(0);
