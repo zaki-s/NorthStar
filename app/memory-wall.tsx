@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Camera, RotateCcw } from "lucide-react";
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { PressedFlower } from "./keepsakes";
 import type { Story } from "./story";
 import "./memory-wall.css";
@@ -28,6 +28,13 @@ type Drag = {
   top: number;
   moved: boolean;
 };
+type PhotoTurn = { pointer: number; x: number; y: number; width: number; base: DOMMatrixReadOnly; moving: boolean };
+type PhotoOrigin = { x: number; y: number; width: number; height: number; tilt: string };
+type FocusedMemory = { index: number; origin: PhotoOrigin };
+
+function turnPose(base: DOMMatrixReadOnly, x: number, y: number, angle: number) {
+  return angle ? new DOMMatrix().rotateAxisAngle(-y, x, 0, angle).multiply(base) : base;
+}
 
 function positionOnWall(wall: HTMLElement, card: HTMLElement, x: number, y: number) {
   const edgeX = Math.min(wall.clientWidth / 2, card.offsetWidth / 2 + 8);
@@ -38,16 +45,173 @@ function positionOnWall(wall: HTMLElement, card: HTMLElement, x: number, y: numb
   };
 }
 
+function FocusedPrint({ memory, initiallyBack, origin, onReturn, onMediaPlay }: {
+  memory: Story["memories"][number];
+  initiallyBack: boolean;
+  origin: PhotoOrigin;
+  onReturn: (back: boolean) => void;
+  onMediaPlay: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const turn = useRef<PhotoTurn | null>(null);
+  const latestPose = useRef<DOMMatrixReadOnly | null>(null);
+  const timer = useRef<number | null>(null);
+  const [pose, setPose] = useState<DOMMatrixReadOnly | null>(null);
+  const [turning, setTurning] = useState(false);
+  const [closing, setClosing] = useState(false);
+
+  useLayoutEffect(() => {
+    const popup = dialog.current;
+    if (!popup) return;
+    popup.showModal();
+    const target = card.current?.getBoundingClientRect();
+    if (target) {
+      card.current?.style.setProperty("--origin-x", `${origin.x + origin.width / 2 - (target.left + target.width / 2)}px`);
+      card.current?.style.setProperty("--origin-y", `${origin.y + origin.height / 2 - (target.top + target.height / 2)}px`);
+      card.current?.style.setProperty("--origin-scale-x", String(origin.width / target.width));
+      card.current?.style.setProperty("--origin-scale-y", String(origin.height / target.height));
+      card.current?.style.setProperty("--origin-tilt", origin.tilt);
+    }
+    return () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+      if (popup.open) popup.close();
+    };
+  }, []);
+
+  function putBack() {
+    if (closing) return;
+    setClosing(true);
+    const base = latestPose.current ?? (initiallyBack
+      ? new DOMMatrixReadOnly().rotate(0, 180, 0)
+      : new DOMMatrixReadOnly());
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+    timer.current = window.setTimeout(() => onReturn(base.m33 < 0), motion);
+  }
+
+  function startTurn(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0 || !event.isPrimary || turn.current || closing) return;
+    if (event.target instanceof Element && event.target.closest("button, audio, video, a")) return;
+    const base = latestPose.current ?? (initiallyBack
+      ? new DOMMatrixReadOnly().rotate(0, 180, 0)
+      : new DOMMatrixReadOnly());
+    turn.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, width: event.currentTarget.clientWidth, base, moving: false };
+  }
+
+  function moveTurn(event: PointerEvent<HTMLDivElement>) {
+    const current = turn.current;
+    if (current?.pointer !== event.pointerId) return;
+    const dx = event.clientX - current.x;
+    const dy = event.clientY - current.y;
+    if (!current.moving) {
+      if (Math.hypot(dx, dy) < 1) return;
+      current.moving = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setTurning(true);
+    }
+    const angle = 180 * Math.hypot(dx, dy) / Math.max(130, current.width * .47);
+    const next = turnPose(current.base, dx, dy, angle);
+    latestPose.current = next;
+    setPose(next);
+  }
+
+  function endTurn(event: PointerEvent<HTMLDivElement>) {
+    const current = turn.current;
+    if (current?.pointer !== event.pointerId) return;
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
+    turn.current = null;
+    setTurning(false);
+  }
+
+  function turnWithKeys(event: KeyboardEvent<HTMLDivElement>) {
+    const directions: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const direction = directions[event.key];
+    if (!direction || turn.current || closing) return;
+    event.preventDefault();
+    const base = latestPose.current ?? (initiallyBack
+      ? new DOMMatrixReadOnly().rotate(0, 180, 0)
+      : new DOMMatrixReadOnly());
+    const next = turnPose(base, ...direction, event.shiftKey ? 45 : 15);
+    latestPose.current = next;
+    setPose(next);
+  }
+
+  const initialTransform = initiallyBack ? "rotateY(180deg)" : undefined;
+  return (
+    <dialog
+      className="photo-focus-overlay"
+      ref={dialog}
+      data-closing={closing}
+      aria-label={`Memory photo: ${memory.title}`}
+      onCancel={(event) => { event.preventDefault(); putBack(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) putBack(); }}
+    >
+      <button className="photo-focus-return" type="button" onClick={putBack}>Put it back</button>
+      <div className="photo-focus-stage">
+          <div className="photo-focus-card" ref={card}>
+          <div
+            className="photo-focus-rotator"
+            data-turning={turning}
+            tabIndex={0}
+            role="group"
+            aria-label="Drag to turn the photo in any direction. Use the arrow keys to rotate it."
+            style={{ transform: pose?.toString() ?? initialTransform }}
+            onPointerDown={startTurn}
+            onPointerMove={moveTurn}
+            onPointerUp={endTurn}
+            onPointerCancel={endTurn}
+            onLostPointerCapture={endTurn}
+            onKeyDown={turnWithKeys}
+          >
+            <div className="photo-faces">
+              <span className="photo-focus-edge photo-focus-edge--top" aria-hidden="true" />
+              <span className="photo-focus-edge photo-focus-edge--right" aria-hidden="true" />
+              <span className="photo-focus-edge photo-focus-edge--bottom" aria-hidden="true" />
+              <span className="photo-focus-edge photo-focus-edge--left" aria-hidden="true" />
+              <div className="photo-front photo-focus-front">
+                <span className="print-tape" aria-hidden="true" />
+                <span className="photo-view">
+                  {memory.photo
+                    ? <Image src={memory.photo.src} alt={memory.photo.alt} width={800} height={760} unoptimized draggable={false}
+                        style={{ objectPosition: memory.photo.position ?? "center 30%", transform: memory.photo.zoom ? `scale(${memory.photo.zoom})` : undefined,
+                          transformOrigin: memory.photo.zoomOrigin ?? "center" }} />
+                    : <Camera size={64} strokeWidth={1.25} aria-hidden="true" />}
+                </span>
+                <span className="photo-caption">{memory.label}</span>
+              </div>
+              <div className="photo-back photo-focus-back">
+                <div className="photo-back-grip">{memory.label}</div>
+                <div className="photo-note">
+                  <h2>{memory.title}</h2>
+                  <p>{memory.text}</p>
+                  {memory.audio && <audio controls preload="none" src={memory.audio} onPlay={onMediaPlay} aria-label={`Audio for ${memory.title}`} />}
+                  {memory.video && <video controls preload="metadata" src={memory.video} onPlay={onMediaPlay} aria-label={`Video for ${memory.title}`} />}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="photo-focus-hint">Drag the print to turn it around. Put it back when you’re done.</p>
+    </dialog>
+  );
+}
+
 export function MemoryWall({ memories, onMediaPlay }: Pick<Story, "memories"> & { onMediaPlay: () => void }) {
   const [positions, setPositions] = useState<Record<number, Placement>>({});
   const [turned, setTurned] = useState<Record<number, boolean>>({});
   const [dragging, setDragging] = useState<number | null>(null);
+  const [focused, setFocused] = useState<FocusedMemory | null>(null);
   const wall = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef<number | null>(null);
   const nextLayer = useRef(memories.length);
   const noteId = useId();
-  const rows = Math.max(1, Math.ceil(memories.length / printPositions.length));
+  const packed = memories.length > printPositions.length;
+  const columns = packed ? 4 : printPositions.length;
+  const rows = Math.max(1, Math.ceil(memories.length / columns));
+  const packedRows = rows === 1 ? [50] : rows === 2 ? [29, 71] : rows === 3 ? [19, 50, 81]
+    : Array.from({ length: rows }, (_, row) => 14 + row * 72 / (rows - 1));
 
   function raisePrint(index: number) {
     const layer = ++nextLayer.current;
@@ -104,37 +268,49 @@ export function MemoryWall({ memories, onMediaPlay }: Pick<Story, "memories"> & 
     setPositions((previous) => ({ ...previous, [index]: { ...position, layer } }));
   }
 
-  function flipPrint(event: MouseEvent<HTMLButtonElement>, index: number, back: boolean) {
+  function focusPrint(event: MouseEvent<HTMLButtonElement>, index: number) {
     if (event.detail > 0 && suppressClick.current === index) {
       suppressClick.current = null;
       return;
     }
     raisePrint(index);
-    if (back) {
-      event.currentTarget.closest(".photo-back")?.querySelectorAll("audio, video")
-        .forEach((media) => (media as HTMLMediaElement).pause());
-    }
-    setTurned((previous) => ({ ...previous, [index]: !back }));
-    const nextControl = event.currentTarget.closest(".wall-print")?.querySelector<HTMLButtonElement>(back ? ".photo-front" : ".photo-back-grip");
-    requestAnimationFrame(() => nextControl?.focus({ preventScroll: true }));
+    const print = event.currentTarget.closest<HTMLElement>(".wall-print");
+    if (!print) return;
+    const rect = print.getBoundingClientRect();
+    setFocused({
+      index,
+      origin: {
+        x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+        tilt: print.style.getPropertyValue("--print-tilt") || "0deg",
+      },
+    });
   }
 
   return (
     <div className="archive-wall-frame">
       <p className="sr-only" id={noteId}>Use the arrow keys to move a print. Press Enter to turn it over.</p>
-      <div className="archive-wall" style={{ "--rows": rows } as CSSProperties} ref={wall} aria-label="Memory photo wall">
+      <div className="archive-wall" data-packed={packed} ref={wall} aria-label="Memory photo wall">
         {memories.length === 0 && <p className="wall-empty">There’s room here for a photo.</p>}
         {memories.map((memory, index) => {
           const home = printPositions[index % printPositions.length];
-          const row = Math.floor(index / printPositions.length);
+          const row = Math.floor(index / columns);
+          const column = index % columns;
+          const rowLength = Math.min(columns, memories.length - row * columns);
+          const packedX = rowLength === 4 ? [13, 38, 62, 87]
+            : rowLength === 3 ? [24, 50, 76]
+            : rowLength === 2 ? [38, 62] : [50];
+          const x = packed ? packedX[column] : home.x;
+          const y = packed ? packedRows[row] + (column % 2 ? 2 : -2) : (row * 100 + home.y) / rows;
+          const mobileX = packed ? x : home.mobileX;
+          const mobileY = packed ? y : (row * 100 + home.mobileY) / rows;
           const placed = positions[index];
           const back = Boolean(turned[index]);
           const detailId = `${noteId}-${index}`;
           const style = {
-            "--wall-x": `${placed?.x ?? home.x}%`,
-            "--wall-y": `${placed?.y ?? (row * 100 + home.y) / rows}%`,
-            "--wall-mobile-x": `${placed?.x ?? home.mobileX}%`,
-            "--wall-mobile-y": `${placed?.y ?? (row * 100 + home.mobileY) / rows}%`,
+            "--wall-x": `${placed?.x ?? x}%`,
+            "--wall-y": `${placed?.y ?? y}%`,
+            "--wall-mobile-x": `${placed?.x ?? mobileX}%`,
+            "--wall-mobile-y": `${placed?.y ?? mobileY}%`,
             "--print-tilt": `${home.tilt}deg`,
             "--tape-tilt": `${home.tape}deg`,
             zIndex: placed?.layer ?? index + 1,
@@ -150,23 +326,24 @@ export function MemoryWall({ memories, onMediaPlay }: Pick<Story, "memories"> & 
           };
 
           return (
-            <article className="wall-print" key={index} style={style} data-turned={back} data-dragging={dragging === index}>
+            <article className="wall-print" key={index} data-print={index} style={style} data-turned={back} data-dragging={dragging === index}>
               <div className="photo-faces">
                 <button
                   type="button"
                   className="photo-front"
                   tabIndex={back ? -1 : 0}
                   aria-hidden={back || undefined}
-                  aria-label={`Read memory: ${memory.title}`}
-                  aria-expanded={back}
-                  aria-controls={detailId}
-                  onClick={(event) => flipPrint(event, index, back)}
+                  aria-label={`Inspect photo: ${memory.title}`}
+                  aria-haspopup="dialog"
+                  onClick={(event) => focusPrint(event, index)}
                   {...handle}
                 >
                   <span className="print-tape" aria-hidden="true" />
                   <span className="photo-view">
                     {memory.photo ? (
-                      <Image src={memory.photo.src} alt={memory.photo.alt} width={640} height={560} unoptimized draggable={false} />
+                      <Image src={memory.photo.src} alt={memory.photo.alt} width={640} height={560} unoptimized draggable={false}
+                        style={{ objectPosition: memory.photo.position ?? "center 30%", transform: memory.photo.zoom ? `scale(${memory.photo.zoom})` : undefined,
+                          transformOrigin: memory.photo.zoomOrigin ?? "center" }} />
                     ) : <Camera size={48} strokeWidth={1.25} aria-hidden="true" />}
                   </span>
                   <span className="photo-caption">{memory.label}</span>
@@ -175,8 +352,9 @@ export function MemoryWall({ memories, onMediaPlay }: Pick<Story, "memories"> & 
                   <button
                     type="button"
                     className="photo-back-grip"
-                    aria-label={`Turn the print back: ${memory.title}`}
-                    onClick={(event) => flipPrint(event, index, back)}
+                    aria-label={`Inspect memory photo: ${memory.title}`}
+                    aria-haspopup="dialog"
+                    onClick={(event) => focusPrint(event, index)}
                     {...handle}
                   >
                     <span>{memory.label}</span>
@@ -194,6 +372,22 @@ export function MemoryWall({ memories, onMediaPlay }: Pick<Story, "memories"> & 
           );
         })}
       </div>
+      {focused !== null && memories[focused.index] && (
+        <FocusedPrint
+          memory={memories[focused.index]}
+          initiallyBack={Boolean(turned[focused.index])}
+          origin={focused.origin}
+          onMediaPlay={onMediaPlay}
+          onReturn={(back) => {
+            const index = focused.index;
+            setTurned((previous) => ({ ...previous, [index]: back }));
+            setFocused(null);
+            requestAnimationFrame(() => {
+              wall.current?.querySelector<HTMLButtonElement>(`[data-print="${index}"] ${back ? ".photo-back-grip" : ".photo-front"}`)?.focus({ preventScroll: true });
+            });
+          }}
+        />
+      )}
       <PressedFlower />
     </div>
   );

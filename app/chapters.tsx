@@ -426,7 +426,8 @@ export function Archive({ memories, onContinue, onMediaPlay }: ContinueProps & M
   return (
     <section className="stage archive-stage" aria-labelledby="chapter-title">
       <div className="archive-intro">
-        <ChapterIntro name="The memory archive" title="Small things" accent="worth keeping." description="Turn a print over to read the story behind it. Drag the photos around or stack them in a pile." />
+        <ChapterIntro name="The memory archive" title="Small things" accent="worth keeping." description="Turn a photo over to read the story behind it. Drag the photos around or stack them in a pile, whichever fits you Terry
+        " />
       </div>
       <MemoryWall memories={memories} onMediaPlay={onMediaPlay} />
       <button className="primary-button archive-continue" onClick={onContinue}>Take a quiet moment</button>

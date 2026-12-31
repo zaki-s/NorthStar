@@ -124,7 +124,7 @@ type Memory = {
   label: string;
   title: string;
   text: string;
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; position?: string; zoom?: number; zoomOrigin?: string };
   audio?: string;
   video?: string;
 };
@@ -132,22 +132,95 @@ type Memory = {
 // Add real dates and media from public/media here when you personalize the archive.
 export const memories: Memory[] = [
   {
-    label: "A place",
+    label: "Broadwalk memory",
     title: "Taking the long way",
-    text: "A page for a place worth remembering. I’d keep more than its name here. I’d keep the view, what the air felt like, and the little thing we’d probably remember differently.",
-    photo: { src: "/media/winding-path.webp", alt: "Illustration of a winding path between green hills at sunset" },
+    text: "We went to broadwalk, i genuinely just remember the walk there and ngl it was a good walk",
+    photo: { src: "/media/broadwalk-memory.jpg", alt: "T" },
   },
   {
-    label: "A sound",
-    title: "A song to come back to",
-    text: "Some songs hold onto the feeling of a whole moment. This is a spot for one of those songs, and for the story it brings back.",
-    photo: { src: "/media/archive-cassette.webp", alt: "A cassette and a brown portable tape player in the afternoon sun" },
+    label: "Another b.walk memory",
+    title: "A memory to keep",
+    text: "Such a good day it was, a core memory fr for me i hope it is one for you too as well!",
+    photo: { src: "/media/broadwalkcolored-memory.jpg", alt: "A" },
   },
   {
-    label: "An ordinary day",
+    label: "Goated day!!",
+    title: "We are weird",
+    text: "We took so long to actually go to Garden city, so many things happened, remmeber the ka squichy toy you were well... squishing.",
+    photo: { src: "/media/cuteterryandzaki-memory.jpg", alt: "T" },
+  },
+  {
+    label: "A feeling",
+    title: "Reaching out",
+    text: "Juust had to have this in here",
+    photo: { src: "/media/damn-memory.jpg", alt: "A" },
+  },
+  {
+    label: "Goofy ass People",
+    title: "We are funny",
+    text: "See what i was saying, we took a good chunk of time to get out of the house... in kabiria",
+    photo: { src: "/media/goofyasses-memory.jpg", alt: "T" },
+  },
+  {
+    label: "Pretty Lady",
+    title: "Stunning!!",
+    text: "I mean, you are stunning, and this is a good memory of you, my sister was also here pia. Really love this photo of you1!",
+    photo: { src: "/media/prettyterry-memory.jpg", alt: "A" },
+  },
+  {
+    label: "Cool ass People",
+    title: "Aura",
+    text: "Cool looking individuals",
+    photo: { src: "/media/socool-memory.jpg", alt: "A" },
+  },
+  {
+    label: "A japanesey moment",
+    title: "Easy peasy....",
+    text: "I dont kno what that sign is called in japanese but its cute",
+    photo: { src: "/media/terryandzakijapanesy-memory.jpg", alt: "T." },
+  },
+  {
+    label: "What a day!!",
+    title: "Miniso ventures",
+    text: "Such a cool photo of us and idk its realy really nice that we get to do these things which are so simple yet so fun and fulfilling",
+    photo: { src: "/media/terryandzakiminiso-memory.jpg", alt: "T" },
+  },
+  {
+    label: "At this point hatutaki kutoka????",
+    title: "Mbona hatutoki kwa nyumba??",
+    text: "#",
+    photo: { src: "/media/terryandzakiouting-memory.jpg", alt: "t" },
+  },
+  {
+    label: "A memory",
     title: "One to tuck away",
-    text: "This page is for an ordinary moment that felt worth keeping. The kind you only realize you’ll miss when you think about it later.",
-    photo: { src: "/media/archive-crochet.webp", alt: "An orange crochet square and a mug on a sunlit wooden windowsill" },
+    text: "Even though they are alot of memories in the same day, i cherish all of them for they are treasured beyond measure",
+    photo: { src: "/media/terryandzakioutingagain-memory.jpg", alt: "T" },
+  },
+  {
+    label: "Pretty Lady",
+    title: "Stunning!",
+    text: "Youre such a pretty and stunning lady, briliant, witty and intelligent and most of all funny asf. And in this photo you look so adorable, makes me want to hug you and squeeze you.",
+    photo: { src: "/media/terrycutephoto-memory.jpg", alt: "A" },
+  },
+  {
+    label: "A distant yet close memory",
+    title: "Exhilirating",
+    text: "This photo lives in my favourites because on this day i was so anxious and nervous because of you. Crazy but like i said, ill always go for the same thing on the menu. Always!! ",
+    photo: { src: "/media/terryinngong-memory.jpg", alt: "A" },
+  },
+
+  {
+    label: "Jealous",
+    title: "I am",
+    text: "I am jealous because from my owwn transgressions i am not in the position to experience this with you, the closeness to you. Such a cute photo of us!! Heavily cherished and treasured.",
+    photo: { src: "/media/zakiandterry-memory.jpg", alt: "A" },
+  },
+  {
+    label: "Aura",
+    title: "We were NOT sober",
+    text: "Yeah this is the day we bought liquor and cooked while drunk, what a day and we sang the whole night!!!! ",
+    photo: { src: "/media/zakiandterryaura-memory.jpg", alt: "A" },
   },
 ];
 

@@ -81,12 +81,12 @@ function Welcome({ welcome, bracelet, onStart }: Pick<Story, "welcome"> & { brac
         <figure className="postcard">
           <span className="paper-tape" aria-hidden="true" />
           <Image
-            src="/media/winding-path.webp"
+            src="/media/takethelongway-memory.jpg"
             width={800}
             height={1000}
             preload
             unoptimized
-            alt="A golden sun over a winding path between green hills and wildflowers"
+            alt="Terry walking through a shop with a bag"
           />
           <figcaption>take the long way <span aria-hidden="true">♡</span></figcaption>
         </figure>
