@@ -79,16 +79,16 @@ export const mysteryNotes = [
 
 export const appreciation = [
   {
-    title: "The way you notice",
-    text: "I appreciate the way you pay attention. A little detail can change how an entire day feels, and I’ve learned to slow down and look for those details because of you.",
+    title: "The way you Care",
+    text: "I appreciate how you care, for others(i know youll say probably its only to you) but i really do and that reallly shows ones character and humanity.",
   },
   {
     title: "The things you make",
-    text: "I love seeing what happens when you follow an idea just because it interests you. There’s something lovely about watching you put a little of yourself into a thing that didn’t exist before.",
+    text: "I love seeing what happens when you follow an idea just because it interests you. From the inception of the idea to full on completion of it. Plus i absolutely adore how creative you are, you are brilliant and i hope you do know that!!",
   },
   {
     title: "Being yourself",
-    text: "I appreciate the way you have your own taste, your own opinions, and your own pace. I’m glad I’ve had the chance to get to know those parts of you.",
+    text: "I appreciate the way you have your own taste, your own opinions, and your own pace. Its lovely seeing you talk about your interests and passions. And also being a meat enthusiast of course!!",
   },
 ];
 
@@ -115,7 +115,7 @@ export const teddyNotes: Record<"left" | "right", TeddyNote> = {
   right: {
     title: "One more thing, Terry",
     paragraphs: [
-      "I thought of your bead bracelets when I was picking the colours for this place. I wanted to leave you a little green something to find for yourself.",
+      "I genuinely hope youre doing okay and doing great! And Happy new year as well!!",
     ],
   },
 };
